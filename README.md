@@ -4,7 +4,10 @@ Turn PDFs, handouts, Word files, slides or photographed pages into quizzes in se
 Works offline. Nothing is uploaded anywhere; your files and quizzes stay on your computer.
 
 ## Download
-Get the latest **NOEMA-Setup** (installer) or **NOEMA-Portable** from the [Releases page](https://github.com/jemvillagracia-droid/noema/releases).
+- **Installer:** [NOEMA-Setup-1.0.0.exe](https://github.com/jemvillagracia-droid/noema/raw/main/downloads/NOEMA-Setup-1.0.0.exe)
+- **Portable (no install):** [NOEMA-Portable-1.0.0.exe](https://github.com/jemvillagracia-droid/noema/raw/main/downloads/NOEMA-Portable-1.0.0.exe)
+
+Checksums: [downloads/SHA256SUMS.txt](downloads/SHA256SUMS.txt)
 
 ## Two versions
 | File | Use it when |
