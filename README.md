@@ -3,6 +3,9 @@
 Turn PDFs, handouts, Word files, slides or photographed pages into quizzes in seconds.
 Works offline. Nothing is uploaded anywhere; your files and quizzes stay on your computer.
 
+## Download
+Get the latest **NOEMA-Setup** (installer) or **NOEMA-Portable** from the [Releases page](https://github.com/jemvillagracia-droid/noema/releases).
+
 ## Two versions
 | File | Use it when |
 |---|---|
@@ -26,3 +29,8 @@ npm run app        # run the desktop app
 npm run dist:win   # build release/NOEMA-Setup-x.y.z.exe and release/NOEMA-Portable-x.y.z.exe
 ```
 Works on Windows, Linux or macOS — no Wine needed (icons are embedded in JavaScript and the installer is compiled with NSIS).
+
+### Publishing a release
+In GitHub: **Actions → Build Windows release → Run workflow**, enter a tag such as `v1.0.0`.
+It builds both `.exe` files on Windows and attaches them (with SHA-256 checksums) to a new release.
+Pushing a tag like `v1.0.1` does the same automatically.
