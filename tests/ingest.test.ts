@@ -1,0 +1,20 @@
+import { extractPlain } from '../src/ingest/extract-text';
+import { buildStructure, flattenToc } from '../src/ingest/structure';
+import { extractKnowledge } from '../src/ingest/knowledge';
+import { SAMPLE_TEXT } from '../src/sample/counseling';
+
+const ex = extractPlain(SAMPLE_TEXT, true);
+const { toc, blocks } = buildStructure(ex, 'Sample');
+const show = (n: any, d = 0) => { console.log('  '.repeat(d) + `[${n.level}] ${n.title} p${n.pageStart}-${n.pageEnd}`); n.children.forEach((c: any) => show(c, d + 1)); };
+toc.forEach((n) => show(n));
+const kn = await extractKnowledge('d1', blocks);
+console.log('sentences', kn.sentences.length, 'facts', kn.facts.length, 'concepts', kn.concepts.length);
+const by = (k: string) => kn.facts.filter((f) => f.kind === k);
+console.log('\nDEFINITIONS', by('definition').length);
+for (const f of by('definition')) console.log(` - [${f.pattern}] ${f.term} :: ${f.definition!.slice(0, 70)}`);
+console.log('\nATTRIBUTIONS'); for (const f of by('attribution')) console.log(` - ${f.person} | ${f.verb} | ${f.work}`);
+console.log('\nENUMS'); for (const f of by('enumeration')) console.log(` - ${f.head} of ${f.subject}: ${f.items!.join(' / ')}`);
+console.log('\nEXAMPLES'); for (const f of by('example')) console.log(` - ${f.term}: ${f.text!.slice(0, 60)}`);
+console.log('\nCAUSAL'); for (const f of by('causal')) console.log(` - A: ${f.assertion!.slice(0, 50)} | R: ${f.reason!.slice(0, 50)}`);
+console.log('\nCONTRAST'); for (const f of by('contrast')) console.log(` - ${f.a} || ${f.b!.slice(0,50)}`);
+console.log('\nCONCEPTS'); for (const c of kn.concepts.sort((a,b)=>b.salience-a.salience)) console.log(` - ${c.kind} ${c.term} ${c.aliases.join(',')} def:${!!c.definition} m:${c.mentionSentenceIds.length} works:${c.works.join(';')} persons:${c.persons.join(';')}`);

@@ -1,0 +1,96 @@
+{
+  "name": "noema",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "NOEMA \u2014 turn PDFs and handouts into quizzes",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:single": "tsc --noEmit && vite build --mode single",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "app": "vite build && electron .",
+    "dist:win": "tsc --noEmit && vite build && electron-builder --win portable --x64 && node build/make-installer.cjs"
+  },
+  "devDependencies": {
+    "@fontsource/barlow-condensed": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/ibm-plex-sans": "^5.3.0",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "@vitejs/plugin-react": "4.7.0",
+    "@xmldom/xmldom": "^0.8.10",
+    "compromise": "14.19.0",
+    "dexie": "4.4.7",
+    "dexie-react-hooks": "4.4.0",
+    "docx": "9.15.1",
+    "electron": "^33.4.11",
+    "electron-builder": "^26.0.12",
+    "fake-indexeddb": "^6.0.0",
+    "jspdf": "2.5.2",
+    "jspdf-autotable": "3.8.4",
+    "jszip": "3.10.2",
+    "pdfjs-dist": "4.10.38",
+    "png-to-ico": "^2.1.8",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "resedit": "^2.0.3",
+    "tesseract.js": "5.1.1",
+    "tsx": "4.19.2",
+    "typescript": "5.9.3",
+    "vite": "6.4.5",
+    "vite-plugin-singlefile": "2.3.4",
+    "xlsx": "0.18.5"
+  },
+  "productName": "NOEMA",
+  "author": "NOEMA",
+  "main": "electron/main.cjs",
+  "build": {
+    "appId": "com.noema.quizmaker",
+    "productName": "NOEMA",
+    "copyright": "NOEMA",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "NOEMA",
+      "artifactName": "NOEMA-Setup-${version}.exe",
+      "uninstallDisplayName": "NOEMA",
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico"
+    },
+    "portable": {
+      "artifactName": "NOEMA-Portable-${version}.exe"
+    },
+    "afterPack": "build/afterPack.cjs"
+  }
+}
