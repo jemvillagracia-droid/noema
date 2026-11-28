@@ -26,6 +26,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run dist:win
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'   # no code-signing certificate on CI
+          ELECTRON_BUILDER_CACHE: ${{ runner.temp }}\electron-builder-cache
       - name: Checksums
         shell: pwsh
         run: |

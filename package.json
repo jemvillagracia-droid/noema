@@ -11,7 +11,7 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "app": "vite build && electron .",
-    "dist:win": "tsc --noEmit && vite build && electron-builder --win portable --x64 && node build/make-installer.cjs"
+    "dist:win": "tsc --noEmit && vite build && electron-builder --win portable --x64 --publish never && node build/make-installer.cjs"
   },
   "devDependencies": {
     "@fontsource/barlow-condensed": "^5.3.0",
@@ -91,6 +91,7 @@
     "portable": {
       "artifactName": "NOEMA-Portable-${version}.exe"
     },
-    "afterPack": "build/afterPack.cjs"
+    "afterPack": "build/afterPack.cjs",
+    "publish": null
   }
 }

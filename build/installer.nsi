@@ -21,7 +21,7 @@ VIAddVersionKey "FileDescription" "NOEMA Setup"
 VIAddVersionKey "FileVersion" "${VERSION}"
 VIAddVersionKey "ProductVersion" "${VERSION}"
 VIAddVersionKey "CompanyName" "NOEMA"
-VIAddVersionKey "LegalCopyright" "© NOEMA"
+VIAddVersionKey "LegalCopyright" "(c) NOEMA"
 
 !include "MUI2.nsh"
 !include "FileFunc.nsh"
